@@ -142,14 +142,14 @@
 
   // ---------------------------------------------------------------- photos
   $('.ph img').forEach(img => { if (img.complete && img.naturalWidth) img.classList.add('ok'); else img.addEventListener('load', () => img.classList.add('ok'), { once: true }); });
-  const lb = document.getElementById('lb'), li = lb.querySelector('img'), lbc = document.getElementById('lbc'), lbt = document.getElementById('lbt');
+  const lb = document.getElementById('lb'), li = lb.querySelector('img'), lbc = document.getElementById('lbc');
   let vis = [], cur = 0, lbReturn = null;
   const full = c => c.querySelector('img').dataset.full || c.querySelector('img').currentSrc;
   function show(i) {
     cur = (i + vis.length) % vis.length;
     const img = vis[cur].querySelector('img');
     li.src = full(vis[cur]); li.alt = img.alt;
-    lbt.textContent = img.alt; lbc.textContent = vis.length > 1 ? `${cur + 1} / ${vis.length}` : '';
+    lbc.textContent = vis.length > 1 ? `${cur + 1} / ${vis.length}` : '';
     li.style.animation = 'none'; void li.offsetWidth; li.style.animation = '';
     lb.querySelectorAll('.lbn').forEach(b => b.hidden = vis.length < 2);
     [cur + 1, cur - 1].forEach(j => { if (vis.length > 1) { const p = new Image(); p.src = full(vis[(j + vis.length) % vis.length]); } });
